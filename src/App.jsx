@@ -33,7 +33,7 @@ function App() {
   }, []);
 
   const handleLogin = (name, password) => {
-    if (name === "admin" && password === "admin123") {
+    if (name === "Admin" && password === "admin@000") {
 
       localStorage.setItem('quiz_user', "Admin");
       localStorage.setItem('is_admin', 'true');
@@ -70,7 +70,7 @@ function App() {
         <div className="header-content">
           <div className="logo">
             <span className="logo-icon">📝</span>
-            <h1 className="app-title">React Machine Test</h1>
+            <h1 className="app-title">Machine Test</h1>
           </div>
           {user && (
             <button onClick={handleLogout} className="logout-btn">
