@@ -1,0 +1,187 @@
+/* Admin.css - Centered & Slim Version */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.admin-container {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    font-family: 'Poppins', -apple-system, sans-serif;
+}
+
+/* Header Styles */
+.admin-header {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.admin-title {
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+/* Tab Buttons */
+.tab-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.tab-btn {
+    padding: 10px 25px;
+    cursor: pointer;
+    border: none;
+    border-radius: 50px;
+    background: white;
+    font-weight: 600;
+    color: #555;
+    transition: 0.3s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+/* --- Table Wrapper (Width Reduced & Centered) --- */
+.table-wrapper {
+    overflow-x: auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    
+    /* ടേബിളിന്റെ വീതി ഇവിടെ ക്രമീകരിക്കാം */
+    max-width: 900px; 
+    margin: 0 auto 30px auto; /* നടുവിൽ വരാൻ */
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* കോളങ്ങൾ കൃത്യമായി നിൽക്കാൻ */
+}
+
+/* Table Head & Cells */
+.results-table thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.results-table th {
+    padding: 18px 15px;
+    color: white;
+    font-size: 14px;
+    text-transform: uppercase;
+    text-align: center; /* ഹെഡർ സെന്ററിൽ */
+}
+
+.results-table td {
+    padding: 15px;
+    text-align: center; /* എല്ലാ കണ്ടന്റും സെന്ററിൽ */
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+    color: #444;
+    vertical-align: middle;
+}
+
+/* Column Width Ratios */
+.results-table th:nth-child(1) { width: 30%; } /* Name */
+.results-table th:nth-child(2) { width: 15%; } /* Score */
+.results-table th:nth-child(3) { width: 20%; } /* Percentage */
+.results-table th:nth-child(4) { width: 35%; } /* Date */
+
+/* Content Alignment Helpers */
+.student-info {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* പേരും ഐക്കണും സെന്ററിൽ */
+    gap: 8px;
+}
+
+.student-name {
+    font-weight: 600;
+    color: #333;
+}
+
+.score-value {
+    font-weight: 700;
+    color: #667eea;
+}
+
+.percentage-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.percentage-badge.high { background: #e6f4ea; color: #1e7e34; }
+.percentage-badge.medium { background: #fff4e5; color: #b06000; }
+.percentage-badge.low { background: #fdecea; color: #d93025; }
+
+.date-value {
+    color: #888;
+    font-size: 13px;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center; /* ബട്ടണുകളും സെന്ററിൽ */
+    margin-top: 20px;
+}
+
+.btn-excel, .btn-clear {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: white;
+    transition: 0.3s;
+}
+
+.btn-excel { background: #28a745; }
+.btn-clear { background: #dc3545; }
+
+.btn-excel:hover, .btn-clear:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* Mobile Responsive */
+@media (max-width: 640px) {
+    .table-wrapper {
+        max-width: 100%;
+    }
+    .results-table thead { display: none; }
+    .results-table tr { display: block; border: 1px solid #eee; margin-bottom: 10px; border-radius: 10px; }
+    .results-table td {
+        display: block;
+        text-align: right !important;
+        padding-left: 50%;
+        position: relative;
+    }
+    .results-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 15px;
+        font-weight: bold;
+        color: #667eea;
+    }
+    .student-info { justify-content: flex-end; }
+}

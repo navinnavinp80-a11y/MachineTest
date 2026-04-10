@@ -1,0 +1,394 @@
+/* Student_login.css - Stylish Black & White */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f5f5f5;
+}
+
+/* Login Box Style */
+.loginBoxStyle {
+    text-align: center;
+    padding: 50px 45px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), 0 5px 15px rgba(0, 0, 0, 0.05);
+    width: 400px;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    animation: floatIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+}
+
+@keyframes floatIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.9) translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.loginBoxStyle:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Icon Animation */
+.iconWrapper {
+    margin-bottom: 20px;
+    animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(1.2);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.icon {
+    font-size: 60px;
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Typography */
+.title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.5px;
+    animation: slideInRight 0.5s ease-out;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 35px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    animation: slideInRight 0.5s ease-out 0.05s both;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Input Wrapper */
+.inputWrapper {
+    position: relative;
+    margin-bottom: 25px;
+    animation: fadeInUp 0.5s ease-out;
+    animation-fill-mode: both;
+}
+
+.inputWrapper:first-of-type {
+    animation-delay: 0.1s;
+}
+
+.inputWrapper:nth-of-type(2) {
+    animation-delay: 0.2s;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Input Fields Style */
+.inputStyle {
+    padding: 14px 16px;
+    width: 100%;
+    border-radius: 12px;
+    border: 2px solid #e8e8e8;
+    box-sizing: border-box;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #333333;
+}
+
+.inputStyle:hover {
+    border-color: #cccccc;
+}
+
+.inputStyle:focus {
+    outline: none;
+    border-color: #000000;
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.inputStyle::placeholder {
+    color: #bbbbbb;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.inputStyle:focus::placeholder {
+    opacity: 0;
+    transform: translateX(10px);
+}
+
+/* Animated Border Effect */
+.inputBorder {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #000000;
+    transition: width 0.4s ease;
+}
+
+.inputStyle:focus ~ .inputBorder {
+    width: 100%;
+}
+
+/* Button Style */
+.btnStyle {
+    padding: 14px 25px;
+    background: #000000;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin-top: 15px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    animation: fadeInUp 0.5s ease-out 0.3s both;
+}
+
+.btnText {
+    transition: transform 0.3s ease;
+}
+
+.btnIcon {
+    transition: transform 0.3s ease;
+    font-size: 18px;
+}
+
+.btnStyle:hover {
+    background: #222222;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.btnStyle:hover .btnText {
+    transform: translateX(-5px);
+}
+
+.btnStyle:hover .btnIcon {
+    transform: translateX(5px);
+}
+
+.btnStyle:active {
+    transform: translateY(1px);
+}
+
+/* Ripple Effect */
+.btnStyle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btnStyle:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* Shine Effect */
+.btnStyle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.btnStyle:hover::before {
+    left: 100%;
+}
+
+/* Info Text Style */
+.infoText {
+    font-size: 12px;
+    color: #888888;
+    margin-top: 25px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    padding: 10px;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.5s ease-out 0.35s both;
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    background: #f9f9f9;
+    border-radius: 30px;
+}
+
+.infoText:hover {
+    color: #000000;
+    background: #f0f0f0;
+    transform: scale(1.02);
+    letter-spacing: 0.3px;
+}
+
+/* Pulsing dot effect */
+.infoText::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    background: #000000;
+    border-radius: 50%;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.infoText:hover::before {
+    opacity: 1;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: translateY(-50%) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-50%) scale(1.5);
+        opacity: 0.5;
+    }
+}
+
+/* Loading Animation */
+.btnStyle.loading {
+    position: relative;
+    color: transparent;
+}
+
+.btnStyle.loading .btnText,
+.btnStyle.loading .btnIcon {
+    visibility: hidden;
+}
+
+.btnStyle.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin-left: -10px;
+    margin-top: -10px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .loginBoxStyle {
+        width: 90%;
+        padding: 35px 25px;
+    }
+    
+    .title {
+        font-size: 24px;
+    }
+    
+    .icon {
+        font-size: 50px;
+    }
+    
+    .inputStyle {
+        padding: 12px 14px;
+    }
+    
+    .btnStyle {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+.btnStyle:focus-visible,
+.inputStyle:focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 3px;
+}
